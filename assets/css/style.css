@@ -51,7 +51,7 @@
 
 /* ---------- Reset ---------- */
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
 body{
   margin:0;
   background:var(--bg);
@@ -136,13 +136,25 @@ a:hover{opacity:.85}
     background:var(--panel-solid);
     border-bottom:1px solid var(--rule);
     padding:8px 22px 18px;
-    transform:translateY(-120%);
-    transition:transform .22s ease;
+    max-height:calc(100vh - 72px);
+    max-height:calc(100dvh - 72px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transform:translateY(-8px);
+    transition:transform .22s ease,opacity .22s ease,visibility .22s;
     z-index:49;
   }
-  .nav.open{transform:translateY(0)}
+  .nav.open{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
   .nav a{padding:14px 0;border-bottom:1px solid var(--rule-soft);opacity:.9;font-size:.8rem}
   .nav a.cta{border:1px solid var(--accent);text-align:center;margin-top:12px;padding:12px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
 /* ---------- Hero ---------- */

@@ -33,12 +33,21 @@
   }
 
   /* --- mobile menu --- */
+  function setMenuOpen(open) {
+    var nav = document.getElementById('primary-nav');
+    var btn = document.querySelector('[data-menu-toggle]');
+    if (!nav || !btn) return;
+
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    btn.setAttribute('title', open ? 'Close menu' : 'Open menu');
+    btn.textContent = open ? '\u00d7' : '\u2630';
+  }
+
   function toggleMenu() {
     var nav = document.getElementById('primary-nav');
-    if (!nav) return;
-    var open = nav.classList.toggle('open');
-    var btn = document.querySelector('[data-menu-toggle]');
-    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (nav) setMenuOpen(!nav.classList.contains('open'));
   }
 
   document.addEventListener('DOMContentLoaded', function () {
@@ -51,12 +60,29 @@
       b.addEventListener('click', toggleMenu);
     });
 
-    // close the menu after a link is tapped
+    // Close the menu after navigation, outside clicks, or Escape.
     document.querySelectorAll('#primary-nav a').forEach(function (a) {
       a.addEventListener('click', function () {
-        var nav = document.getElementById('primary-nav');
-        if (nav && nav.classList.contains('open')) nav.classList.remove('open');
+        setMenuOpen(false);
       });
+    });
+    document.addEventListener('click', function (event) {
+      var nav = document.getElementById('primary-nav');
+      var btn = document.querySelector('[data-menu-toggle]');
+      if (nav && nav.classList.contains('open') &&
+          !nav.contains(event.target) && btn && !btn.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    });
+    document.addEventListener('keydown', function (event) {
+      var nav = document.getElementById('primary-nav');
+      if (event.key === 'Escape' && nav && nav.classList.contains('open')) {
+        setMenuOpen(false);
+        document.querySelector('[data-menu-toggle]').focus();
+      }
+    });
+    window.addEventListener('resize', function () {
+      if (window.matchMedia('(min-width: 901px)').matches) setMenuOpen(false);
     });
 
     // current year in the footer

@@ -22,6 +22,7 @@ assets/css/style.css   One stylesheet for every page (two themes inside)
 assets/js/main.js      Theme toggle, mobile menu, footer year — no dependencies
 assets/img/logo.svg    The mark used on the site
 assets/img/favicon.svg Browser tab icon
+preview.png            Social sharing preview image (Open Graph and Twitter)
 docs/EDITING.md    Step-by-step guide to editing text
 LICENSE            MIT licence (open source)
 _headers            Security headers for Cloudflare Pages
@@ -80,8 +81,12 @@ To change colours, edit the tokens at the top of `assets/css/style.css`:
 
 No custom domain is required. If a domain is added later, it is the academy's decision and cost.
 
+Each HTML page includes a canonical URL and page-specific search and social metadata. Replace `preview.png` to change the image shown when sharing a site link. `robots.txt` and `sitemap.xml` are served from the site root.
+
 ---
 
 ## Credits
 
-Designed and developed by **Md. Shafi Un Wasi** — [suwasi.pages.dev](https://suwasi.pages.dev).
+Designed and developed by **Md. Shafi Un Wasi** — [suwasi.pages.dev](https://suwasi.pages.dev). 
+
+Words from Md. Shafi Un Wasi: I just created the programming part and absolutely not responsible for any other things.
