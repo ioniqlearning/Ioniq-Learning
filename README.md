@@ -2,7 +2,7 @@
 
 Static website for **Ioniq Learning Academy** — O Level and A Level Chemistry coaching, Dhaka.
 
-Built by **Md. Shafi Un Wasi** as a gift to the academy. Hosted free on Cloudflare Pages, source on GitHub.
+Built by **MDSUWasi** ([github.com/MDSUWasi](https://github.com/MDSUWasi)) as a gift to the academy. Hosted free on Cloudflare Pages, source on GitHub.
 
 ---
 
@@ -23,7 +23,7 @@ assets/js/main.js      Theme toggle, mobile menu, footer year — no dependencie
 assets/img/logo.svg    The mark used on the site
 assets/img/favicon.svg Browser tab icon
 preview.png            Social sharing preview image (Open Graph and Twitter)
-docs/EDITING.md    Step-by-step guide to editing text
+Docs/EDITING.md    Step-by-step guide to editing text
 LICENSE            MIT licence (open source)
 _headers            Security headers for Cloudflare Pages
 robots.txt          Search-engine settings
@@ -36,16 +36,17 @@ There is no build step, no framework and no server. Every page is plain HTML.
 
 ## How to edit
 
-Every placeholder is wrapped in a tag that looks like this:
+The places that still need the teacher's own words are wrapped in a tag that
+looks like this:
 
 ```html
-<span data-edit>...</span>
+<span class="slot" title="...">...</span>
 ```
 
-and appears on the page in monospace with a dashed underline. To replace one:
+and appear on the page in monospace with a dashed underline. To replace one:
 
 1. Open the `.html` file in any text editor (VS Code, Notepad, gedit).
-2. Search for the placeholder text, for example `[Teacher's name]`.
+2. Search for the placeholder text, for example `batch size`.
 3. Replace the text between the `>` and `<`.
 4. Save, then commit and push — Cloudflare Pages deploys automatically.
 
@@ -87,6 +88,6 @@ Each HTML page includes a canonical URL and page-specific search and social meta
 
 ## Credits
 
-Designed and developed by **Md. Shafi Un Wasi** — [suwasi.pages.dev](https://suwasi.pages.dev). 
+Designed and developed by **MDSUWasi** — [github.com/MDSUWasi](https://github.com/MDSUWasi). 
 
-Words from Md. Shafi Un Wasi: I just created the programming part and absolutely not responsible for any other things.
+Words from the developer: I just created the programming part and absolutely not responsible for any other things.

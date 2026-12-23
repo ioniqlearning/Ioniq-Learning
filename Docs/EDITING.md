@@ -22,7 +22,7 @@ This guide is for the teacher. No coding knowledge is needed — just a text edi
 All placeholders look like this in the source:
 
 ```html
-<span data-edit="[what to write here]">[what is shown now]</span>
+<span class="slot" title="...">what is shown now</span>
 ```
 
 On the page they appear in a monospace font with a dashed underline.
@@ -37,7 +37,7 @@ Steps:
 Example — before:
 
 ```html
-<strong data-edit="[Teacher's name]">[Teacher's name]</strong>
+<strong>Zayed Joy</strong>
 ```
 
 after:
@@ -46,7 +46,7 @@ after:
 <strong>Md. Kamrul Islam</strong>
 ```
 
-You may remove the `data-edit="..."` part when you fill a field.
+You may remove the `class="slot"` and `title="..."` parts when you fill a field.
 
 ---
 
@@ -64,7 +64,7 @@ The About page (`about.html`) is a notebook page with a taped photo frame on the
 ```
 
 3. To change the file name, edit that `src="..."` value and delete the
-   `data-edit="..."` attribute on the div above it.
+   `class="slot"` span itself.
 
 The image fills the frame with `object-fit: cover`, so any 4:5 photo will sit
 correctly without being stretched.

@@ -1,0 +1,11 @@
+{
+  "name": "Ioniq Learning Academy",
+  "short_name": "Ioniq Learning",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#e9f1f5",
+  "theme_color": "#0b6a8f",
+  "icons": [
+    { "src": "assets/img/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

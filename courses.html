@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="MDSUWasi">
 <title>Courses — Ioniq Learning Academy</title>
 <meta name="description" content="O Level and A Level Chemistry courses at Ioniq Learning Academy — AS and A2, exam-board aligned.">
 <link rel="canonical" href="https://ioniq-learning.pages.dev/courses.html">
@@ -21,6 +22,40 @@
 <meta name="twitter:image" content="https://ioniq-learning.pages.dev/preview.png">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  "name": "Ioniq Learning Academy",
+  "alternateName": "Ioniq Learning",
+  "url": "https://ioniq-learning.pages.dev/",
+  "founder": { "@type": "Person", "name": "Zayed Joy" },
+  "telephone": "+8801517117627",
+  "email": "zayedsirchemistry@gmail.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Road-12, Sector 14, Uttara",
+    "addressLocality": "Dhaka North",
+    "addressRegion": "Dhaka",
+    "addressCountry": "BD"
+  },
+  "sameAs": [
+    "https://www.instagram.com/ioniq_learning/",
+    "https://www.facebook.com/share/1EUn77L6Tw/",
+    "https://github.com/ioniqlearning/Ioniq-Learning"
+  ],
+  "knowsAbout": ["Chemistry", "O Level Chemistry", "A Level Chemistry"],
+  "areaServed": "Uttara, Dhaka",
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Sunday", "Tuesday", "Thursday"],
+    "opens": "16:00",
+    "closes": "17:00"
+  }]
+}
+</script>
+<link rel="manifest" href="site.webmanifest">
+<link rel="apple-touch-icon" href="assets/img/favicon.svg">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -65,8 +100,16 @@
     <p>O Level and A Level Chemistry — full syllabus coverage, exam-board aligned, taught in small batches.</p>
   </section>
 
+
+  <!-- mobile only: level tabs (desktop never shows this) -->
+  <div class="c-tabs" role="tablist" aria-label="Choose a course level">
+    <button class="c-tab on" type="button" role="tab" aria-selected="true" aria-controls="sec-o" data-tab="sec-o">O Level</button>
+    <button class="c-tab" type="button" role="tab" aria-selected="false" aria-controls="sec-as" data-tab="sec-as">AS</button>
+    <button class="c-tab" type="button" role="tab" aria-selected="false" aria-controls="sec-a2" data-tab="sec-a2">A2</button>
+  </div>
+
   <!-- O Level -->
-  <section class="block" aria-labelledby="c-o">
+  <section class="block" id="sec-o" aria-labelledby="c-o">
     <article class="spec">
       <div class="spec-head">
         <h2 id="c-o">O Level Chemistry</h2>
@@ -91,7 +134,7 @@
   </section>
 
   <!-- AS -->
-  <section class="block" aria-labelledby="c-as">
+  <section class="block" id="sec-as" aria-labelledby="c-as">
     <article class="spec">
       <div class="spec-head">
         <h2 id="c-as">A Level Chemistry — AS</h2>
@@ -113,7 +156,7 @@
   </section>
 
   <!-- A2 -->
-  <section class="block" aria-labelledby="c-a2">
+  <section class="block" id="sec-a2" aria-labelledby="c-a2">
     <article class="spec">
       <div class="spec-head">
         <h2 id="c-a2">A Level Chemistry — A2</h2>
@@ -145,7 +188,7 @@
 
 <footer class="site-footer">
   <div class="wrap">
-    <p>&copy; <span data-year>2026</span> Ioniq Learning Academy · Developer: <a href="https://suwasi.pages.dev" rel="noopener">Md. Shafi Un Wasi</a></p>
+    <p>&copy; <span data-year>2026</span> Ioniq Learning Academy · Designed &amp; developed by <a href="https://github.com/MDSUWasi" rel="noopener">MDSUWasi</a></p>
     <div class="foot-links">
       <a href="about.html">About</a><a href="courses.html">Courses</a><a href="routine.html">Routine</a><a href="results.html">Results</a><a href="contact.html">Contact</a>
       <a href="privacy.html">Privacy</a>

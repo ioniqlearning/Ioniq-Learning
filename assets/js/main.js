@@ -1,10 +1,15 @@
-/* Ioniq Learning Academy — tiny script: theme toggle + mobile menu.
+/* Ioniq Learning Academy — tiny script: theme toggle, mobile menu, motion.
    No dependencies. Safe if JS is blocked: the site still works. */
 (function () {
   'use strict';
 
   var root = document.documentElement;
   var STORE = 'ioniq-theme';
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  /* Motion styles only switch on when this script is running, so with JS off
+     nothing is ever left hidden. */
+  if (!reduceMotion) root.classList.add('anim');
 
   /* --- theme --- */
   function saved() {
@@ -19,6 +24,10 @@
   function toggleTheme() {
     var isDark = root.getAttribute('data-theme') === 'dark';
     var next = isDark ? 'light' : 'dark';
+    if (!reduceMotion) {
+      root.classList.add('theme-fade');
+      window.setTimeout(function () { root.classList.remove('theme-fade'); }, 340);
+    }
     apply(next);
     try { localStorage.setItem(STORE, next); } catch (e) {}
     syncButtons();
@@ -49,6 +58,98 @@
     var nav = document.getElementById('primary-nav');
     if (nav) setMenuOpen(!nav.classList.contains('open'));
   }
+
+  /* --- scroll reveal: fade up once, the first time an element enters view --- */
+  function initReveal() {
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+
+    var sel = [
+      '.hero .eyebrow', '.hero h1', '.hero .lede', '.hero .btn', '.hero .sheetframe',
+      '.page-head .kicker', '.page-head h1', '.page-head p',
+      'section.block > .kicker', 'section.block > h2', 'section.block > p',
+      'section.block > .grid-3 > *', 'section.block > .grid-2 > *',
+      'section.block > .spec',
+      '.tt-wrap', '.rack', '.rack-list li', '.cgrid > *',
+      '.nb .tag', '.nb h1', '.nb .sub', '.nb-page', '.nb-side',
+      '.legal h2', '.legal p', '.legal li'
+    ].join(',');
+
+    var items = document.querySelectorAll(sel);
+    if (!items.length) return;
+
+    /* Anything already on screen at load stays visible — no fade-in flash
+       on the first screen, and nothing can be left hidden if the observer
+       never fires. Only content below the fold is revealed on scroll. */
+    var vh = window.innerHeight || document.documentElement.clientHeight || 0;
+    var pending = 0;
+
+    var io = new IntersectionObserver(function (entries) {
+      var n = 0;
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.style.animationDelay = Math.min(n++, 5) * 70 + 'ms';
+        en.target.classList.add('in');
+        pending--;
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.08, rootMargin: '0px 0px -6% 0px' });
+
+    items.forEach(function (el) {
+      if (el.getBoundingClientRect().top < vh - 40) return;
+      el.setAttribute('data-reveal', '');
+      pending++;
+      io.observe(el);
+    });
+
+    /* Safety net: if the observer has not fired for something within 2.5 s
+       (it will, but this guarantees content is never stuck invisible), show
+       everything below the fold without the animation. */
+    if (pending > 0) {
+      window.setTimeout(function () {
+        document.querySelectorAll('[data-reveal]:not(.in)').forEach(function (el) {
+          el.classList.add('in');
+          el.style.animation = 'none';
+        });
+        io.disconnect();
+      }, 2500);
+    }
+  }
+
+  /* --- thin scroll-progress line + header shadow on scroll --- */
+  function initScrollProgress() {
+    if (!document.body) return;
+
+    var bar = document.createElement('div');
+    bar.className = 'scroll-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+
+    var header = document.querySelector('.site-header');
+    var queued = false;
+
+    function update() {
+      queued = false;
+      var doc = document.documentElement;
+      var max = doc.scrollHeight - window.innerHeight;
+      var p = max > 0 ? window.scrollY / max : 0;
+      if (p < 0) p = 0; else if (p > 1) p = 1;
+      bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+      if (header) header.classList.toggle('scrolled', window.scrollY > 8);
+    }
+    function onScroll() {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(update);
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+  }
+
+  /* The script sits at the end of <body>, so the page is parsed already. */
+  initReveal();
+  initScrollProgress();
 
   document.addEventListener('DOMContentLoaded', function () {
     syncButtons();
@@ -85,6 +186,35 @@
       if (window.matchMedia('(min-width: 901px)').matches) setMenuOpen(false);
     });
 
+    // courses page: level tabs (phone only)
+    var tabs = document.querySelectorAll('.c-tab');
+    if (tabs.length) {
+      var blocks = document.querySelectorAll('.block[id^="sec-"]');
+      var showTab = function (id) {
+        tabs.forEach(function (t) {
+          var on = t.getAttribute('data-tab') === id;
+          t.classList.toggle('on', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        blocks.forEach(function (b) {
+          b.classList.toggle('current', b.id === id);
+        });
+      };
+      var setTabbed = function () {
+        var on = window.matchMedia('(max-width: 640px)').matches;
+        document.body.classList.toggle('courses-tabbed', on);
+        if (on && !document.querySelector('.c-tab.on')) showTab('sec-o');
+      };
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () {
+          showTab(t.getAttribute('data-tab'));
+        });
+      });
+      if (blocks.length) showTab('sec-o');
+      setTabbed();
+      window.addEventListener('resize', setTabbed, { passive: true });
+    }
+
     // current year in the footer
     document.querySelectorAll('[data-year]').forEach(function (el) {
       el.textContent = new Date().getFullYear();
@@ -97,7 +227,7 @@
       img.addEventListener('error', hide);
     });
 
-    // results page: fill the test tubes when the rack scrolls into view
+    // results page: fill the test tubes
     var rack = document.getElementById('rack');
     if (rack) {
       var fill = function () {
@@ -106,13 +236,15 @@
           if (liq) liq.style.height = (st.getAttribute('data-fill') || 0) + '%';
         });
       };
-      if (!('IntersectionObserver' in window)) { fill(); }
-      else {
+      // fill now — a tube must never sit empty; the observer below is a
+      // second pass for browsers that paint late.
+      fill();
+      if ('IntersectionObserver' in window) {
         var io = new IntersectionObserver(function (entries) {
           entries.forEach(function (en) {
             if (en.isIntersecting) { fill(); io.disconnect(); }
           });
-        }, { threshold: 0.25 });
+        }, { threshold: 0.1 });
         io.observe(rack);
       }
     }

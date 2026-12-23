@@ -397,7 +397,6 @@ tbody tr:last-child td{border-bottom:0}
 .tt .cell{border-bottom:1px solid var(--rule-soft);border-right:1px solid var(--rule-soft);
   min-height:64px;padding:6px}
 .tt .cell:last-child{border-right:0}
-.tt .row-last .t,.tt .row-last .cell{border-bottom:0}
 
 .tt-block{display:block;height:100%;border:1px solid var(--accent);background:color-mix(in srgb, var(--accent) 8%, transparent);
   padding:6px 8px;font-family:var(--font-mono);font-size:.56rem;letter-spacing:.08em;color:var(--ink);text-transform:uppercase}
@@ -489,3 +488,456 @@ tbody tr:last-child td{border-bottom:0}
 .legal ul{margin:8px 0 0;padding-left:18px}
 .legal li{margin-bottom:6px}
 .legal .updated{font-family:var(--font-mono);font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-faint)}
+
+/* ============================================================
+   Motion layer
+   Everything here is opt-in: main.js adds `.anim` to <html>
+   only when JavaScript is on and the visitor has not asked for
+   reduced motion. With JS off (or reduced motion) the site is
+   exactly as it was before — nothing is left hidden.
+   Only transform / opacity are animated, so the browser can
+   run it on the compositor thread and keep the page smooth.
+   ============================================================ */
+
+/* 1. scroll reveal — fade + rise, once, when an element enters view.
+   The hidden state only applies until .in is added; after the animation
+   ends no styles remain, so hover transforms keep working. */
+html.anim [data-reveal]:not(.in){opacity:0;transform:translateY(14px)}
+html.anim [data-reveal].in{animation:riseIn .5s cubic-bezier(.22,.7,.24,1)}
+
+@keyframes riseIn{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* 2. scroll progress — thin line under the header, fixed to the top */
+.scroll-progress{
+  position:fixed;top:0;left:0;z-index:60;
+  width:100%;height:2px;
+  background:var(--accent);
+  transform:scaleX(0);transform-origin:0 50%;
+  pointer-events:none;
+  opacity:.85;
+}
+
+/* 3. header gains a shadow once the page has been scrolled */
+.site-header{transition:box-shadow .25s ease}
+.site-header.scrolled{box-shadow:0 1px 12px rgba(13,44,64,.10)}
+
+/* 4. theme switch — a short cross-fade on the page colours */
+html.theme-fade body,
+html.theme-fade .site-header,
+html.theme-fade .card,
+html.theme-fade .spec,
+html.theme-fade .ccard,
+html.theme-fade .sheetframe,
+html.theme-fade .tt-wrap,
+html.theme-fade .rack-list li{
+  transition:background-color .3s ease,border-color .3s ease,color .3s ease;
+}
+
+/* 5. small touches — hover/underline feel, kept subtle */
+.nav a{transition:opacity .18s ease,border-color .18s ease}
+.brand svg{transition:transform .35s cubic-bezier(.22,.7,.24,1)}
+.brand:hover svg{transform:rotate(24deg) scale(1.04)}
+.icon-btn{transition:border-color .18s ease,color .18s ease,background-color .18s ease}
+.icon-btn:hover{background:color-mix(in srgb, var(--accent) 8%, transparent)}
+.card{transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.card:hover{border-color:var(--rule);transform:translateY(-3px);
+  box-shadow:0 6px 18px color-mix(in srgb, var(--ink) 6%, transparent)}
+.station .tube{transition:border-color .2s ease,transform .25s ease}
+.station:hover .tube{transform:translateY(-4px)}
+.tt-block{transition:transform .18s ease,box-shadow .18s ease}
+.tt-block:hover{transform:translateY(-2px);box-shadow:0 4px 12px color-mix(in srgb, var(--accent) 14%, transparent)}
+
+/* 6. hero illustration — the sheet frame is in the reveal list, so it rises
+   in with the rest of the hero; nothing extra is needed here. */
+
+/* 7. placeholder slots — a soft hover cue so they are noticed */
+.slot{transition:color .2s ease}
+.slot:hover{color:var(--accent)}
+
+/* 8. respect the visitor's motion preference (belt and braces) */
+@media (prefers-reduced-motion: reduce){
+  html.anim [data-reveal]{opacity:1!important;transform:none!important;animation:none!important}
+  .scroll-progress{display:none}
+}
+
+/* ============================================================
+   Ambient motion — the sheet drifts, the flask breathes
+   Opt-in via html.anim (see top of this layer). Transform and
+   opacity only; small SVG elements only, so it stays cheap.
+   ============================================================ */
+
+/* the drafting grid drifts one tile, then repeats — seamless because the
+   grid tiles by exactly --grid-size */
+html.anim body::before{
+  inset:-120px;
+  animation:gridDrift 46s linear infinite;
+  will-change:transform;
+}
+@keyframes gridDrift{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(var(--grid-size),var(--grid-size),0)}
+}
+
+/* dark mode only: the blue glow breathes quietly */
+html.anim[data-theme="dark"] body::after{animation:glowDrift 18s ease-in-out infinite alternate}
+@keyframes glowDrift{
+  from{transform:translate3d(0,0,0) scale(1)}
+  to{transform:translate3d(-2%,1.5%,0) scale(1.05)}
+}
+
+/* --- home page flask --- */
+html.anim .sheetframe svg.fig{animation:flaskFloat 6s ease-in-out infinite alternate}
+@keyframes flaskFloat{
+  from{transform:translateY(0)}
+  to{transform:translateY(-3px)}
+}
+
+/* the liquid level shimmers gently */
+html.anim .flask-liquid{animation:liquidGlow 3.2s ease-in-out infinite alternate}
+@keyframes liquidGlow{
+  from{opacity:.72}
+  to{opacity:1}
+}
+/* the meniscus dashes travel, like a slow current */
+html.anim .flask-liquid line{animation:meniscus 2.6s linear infinite}
+@keyframes meniscus{to{stroke-dashoffset:-18}}
+
+/* bubbles rise through the liquid and fade before the surface */
+html.anim .flask-bubbles .bub{
+  transform-box:fill-box;transform-origin:center;
+  animation:bubbleRise 3.8s ease-in-out infinite;
+}
+html.anim .bub.b1{animation-delay:0s}
+html.anim .bub.b2{animation-delay:-1.4s}
+html.anim .bub.b3{animation-delay:-2.6s}
+html.anim .bub.b4{animation-delay:-.7s}
+html.anim .bub.b5{animation-delay:-2s}
+@keyframes bubbleRise{
+  0%{transform:translateY(0);opacity:0}
+  12%{opacity:1}
+  70%{opacity:1}
+  100%{transform:translateY(-30px);opacity:0}
+}
+
+/* belt and braces for reduced motion */
+@media (prefers-reduced-motion: reduce){
+  html.anim body::before,
+  html.anim[data-theme="dark"] body::after,
+  html.anim .sheetframe svg.fig,
+  html.anim .flask-liquid,
+  html.anim .flask-liquid line,
+  html.anim .flask-bubbles .bub{animation:none!important}
+}
+
+/* ============================================================
+   MOBILE HOME HERO — "03-B · Cinema"
+   Phone only (≤ 640 px). Desktop layout is untouched: every
+   rule below lives inside this media query.
+   Works in both themes: light is the default, dark comes from
+   [data-theme="dark"]. The flask stays as .sheetframe with its
+   live animation (float, liquid shimmer, rising bubbles).
+   ============================================================ */
+@media (max-width: 640px){
+
+  .hero{
+    display:flex;
+    align-items:center;
+    position:relative;
+    min-height:calc(100vh - 72px);
+    min-height:calc(100svh - 72px);
+    padding:26px 0 30px;
+    overflow:hidden;
+  }
+
+  /* the flask card becomes full-bleed scenery behind the type */
+  .hero .sheetframe{
+    position:absolute;
+    inset:-20px -40px;
+    border:0;
+    background:none;
+    padding:0;
+    margin:0;
+    pointer-events:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+  }
+  .hero .sheetframe .figbox{
+    position:static;
+    padding:0;
+    width:100%;
+    display:flex;
+    justify-content:center;
+  }
+  .hero .sheetframe .figbox svg.fig{
+    width:180%;
+    max-width:none;
+    height:auto;
+    opacity:.13;
+    color:var(--accent);
+  }
+  [data-theme="dark"] .hero .sheetframe .figbox svg.fig{
+    opacity:.26;
+  }
+  .hero .sheetframe .corners,
+  .hero .sheetframe .tblock{display:none}
+
+  /* the type sits above the drawing */
+  .hero > div:first-child{
+    position:relative;
+    z-index:2;
+    width:100%;
+  }
+
+  /* buttons: side by side, equal width, no third-button wrap risk */
+  .hero .btnrow{display:flex;gap:8px;width:100%}
+  .hero .btn{flex:1;width:auto;margin:0}
+
+  .hero .eyebrow{margin-bottom:14px}
+  .hero h1{
+    font-size:2.7rem;
+    line-height:.98;
+    letter-spacing:-.015em;
+    margin:0 0 16px;
+  }
+  .hero h1::after{
+    content:"";
+    display:block;
+    width:46px;
+    height:3px;
+    background:var(--accent);
+    margin-top:18px;
+  }
+  .hero p.lede{
+    font-size:.86rem;
+    line-height:1.55;
+    margin:0 0 20px;
+    max-width:34ch;
+  }
+  .hero .btn{
+    display:inline-block;
+    text-align:center;
+    padding:13px 6px;
+    font-size:.56rem;
+    white-space:nowrap;
+  }
+}
+
+/* ============================================================
+   ABOUT PAGE — MOBILE "02-A · Cover note"
+   Phone only (≤ 640 px). Desktop is untouched.
+   Order on a phone: title → taped photo → note sheet → quote → facts.
+   ============================================================ */
+@media (max-width: 640px){
+
+  .nb{padding:26px 0 46px}
+  .nb .in{padding:0 16px}
+  .nb .tag{font-size:.5rem;letter-spacing:.16em}
+  .nb h1{font-size:2.2rem;margin:8px 4px 4px}
+  .nb .sub{font-size:.9rem;margin:0 4px 16px}
+
+  /* flatten the two-column grid into one flow so the photo can move up */
+  .nb-grid{display:flex;flex-direction:column;gap:0}
+  .nb-side{display:contents}
+
+  .nb-taped{order:1;width:74%;margin:0 auto 18px;transform:rotate(-1.4deg)}
+  .nb-taped .tape{width:76px;height:20px;top:-10px}
+  .nb-taped .cap{font-size:.88rem}
+
+  .nb-page{order:2;padding:22px 16px 20px;box-shadow:5px 5px 0 rgba(35,32,26,.08)}
+  .nb-page::before{left:16px}
+  .nb-page::after{left:20px}
+  .nb-page p,.nb-page .date,.nb-page .scrib,.nb-page figure{padding-left:10px}
+  .nb-page p{font-size:.84rem;line-height:1.75}
+
+  .nb-quote{order:3;margin:18px 4px 0;font-size:1rem}
+  .nb-facts{order:4;margin:18px 4px 0;font-size:.56rem}
+  .nb-note{margin-top:22px}
+}
+
+/* ============================================================
+   COURSES PAGE — MOBILE "03-C · Sticky tabs"
+   Phone only (≤ 640 px). Desktop is untouched:
+   the tab bar is hidden above 640 px and all three specs show.
+   ============================================================ */
+.c-tabs{display:none}
+
+@media (max-width: 640px){
+
+  .c-tabs{
+    display:flex;
+    gap:6px;
+    position:sticky;
+    top:72px;
+    z-index:20;
+    padding:10px 14px;
+    background:rgba(233,241,245,.95);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--rule-soft);
+  }
+  [data-theme="dark"] .c-tabs{background:rgba(10,26,42,.95)}
+
+  .c-tab{
+    flex:1;
+    text-align:center;
+    font-family:var(--font-mono);
+    font-size:.5rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    padding:9px 4px;
+    border:1px solid var(--rule-soft);
+    background:none;
+    color:var(--ink-soft);
+    cursor:pointer;
+  }
+  .c-tab.on{
+    background:var(--accent);
+    border-color:var(--accent);
+    color:var(--bg);
+  }
+
+  /* when tabs are active, only the selected level shows */
+  .courses-tabbed .block[id^="sec-"]{display:none}
+  .courses-tabbed .block.current{display:block}
+
+  /* tighter page head on a phone */
+  .page-head .spec-lead{grid-template-columns:1fr;gap:4px}
+  .page-head p{font-size:.84rem}
+  .block .spec{margin-bottom:12px}
+  .spec-head{padding:10px 14px}
+  .spec-head h2{font-size:1.2rem}
+  .spec-body > div{padding:10px 14px}
+  .chips{padding:12px 14px;gap:5px}
+  .chip{font-size:.5rem}
+}
+
+/* ============================================================
+   ROUTINE PAGE — MOBILE "R-C · Timeline"
+   Phone only (≤ 640 px). Desktop is untouched: the tt-grid
+   table stays exactly as it is above 640 px.
+   ============================================================ */
+@media (max-width: 640px){
+
+  .page-head p{font-size:.84rem}
+
+  /* the timetable grid becomes a vertical timeline */
+  .tt-wrap{overflow:visible}
+  .tt{display:block;min-width:0;border:0;background:none}
+  .tt .h{display:none}
+  .tt .t{display:none}
+
+  .tt .cell{display:block;border:0;padding:0 0 0 18px;position:relative;min-height:0}
+  .tt .cell:empty{display:none}
+
+  .tt-block{
+    display:block;
+    position:relative;
+    border:0;
+    background:none;
+    padding:0 0 22px;
+    box-shadow:none;
+  }
+  .tt-block::before{
+    content:"";
+    position:absolute;
+    left:-18px;
+    top:5px;
+    width:9px;height:9px;
+    background:var(--accent);
+    border-radius:50%;
+    box-shadow:0 0 0 4px var(--bg);
+  }
+  .tt-block::after{
+    content:"";
+    position:absolute;
+    left:-14px;
+    top:14px;
+    bottom:0;
+    width:2px;
+    background:var(--rule-soft);
+  }
+  .tt-block b{display:block;font-family:var(--font-serif);font-weight:400;font-size:1.15rem;letter-spacing:-.01em}
+  .tt-block i{display:block;font-family:var(--font-mono);font-style:normal;font-size:.54rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-top:3px}
+
+  /* each cell carries the day name on the phone */
+  .tt .cell:not(:empty)::before{
+    content:attr(data-day);
+    display:block;
+    font-family:var(--font-mono);
+    font-size:.5rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--ink-faint);
+    margin-bottom:4px;
+  }
+}
+
+/* ============================================================
+   CONTACT PAGE — MOBILE "C-B · Quick grid"
+   Phone only (≤ 640 px). Desktop untouched.
+   ============================================================ */
+@media (max-width: 640px){
+
+  .cgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ccard{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:8px;
+    padding:12px;
+    min-height:0;
+  }
+  .ccard .ico{width:22px;height:22px}
+  .ccard .k{font-size:.46rem}
+  .ccard .v{font-size:.68rem;line-height:1.35;overflow-wrap:anywhere;word-break:break-word}
+  .ccard .arrow{margin-left:0;font-size:.46rem;margin-top:auto}
+}
+
+/* ============================================================
+   RESULTS PAGE — MOBILE "05-A · Rack grid 3×2"
+   Phone only (≤ 640 px). Desktop is untouched: the six-tube
+   rack keeps its own layout above 640 px.
+   ============================================================ */
+@media (max-width: 640px){
+
+  .rack{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:8px;
+    align-items:stretch;
+    padding:0 2px;
+    margin-top:18px;
+    border:0;
+    background:none;
+  }
+
+  .station{
+    width:auto;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+    border:1px solid var(--rule);
+    background:var(--panel);
+    padding:12px 6px 10px;
+  }
+
+  .tube{width:28px;height:72px;border-width:1.3px}
+  .tube .liq::before{height:6px;top:-3px}
+  .tube .bub{width:4px;height:4px}
+  .tube .bub:nth-child(3){width:3px;height:3px}
+
+  .station .g{font-size:1.15rem;margin-top:4px}
+  .station .n{font-size:.44rem;letter-spacing:.12em;line-height:1.5}
+
+  .station:hover .tube{transform:none}
+
+  .rack-list{margin-top:18px}
+  .rack-list li{padding:10px 0}
+  .rack-list .nm{font-size:.72rem}
+  .rack-list .lv,.rack-list .yr{font-size:.46rem}
+  .rack-list .gr{font-size:1.05rem}
+}
