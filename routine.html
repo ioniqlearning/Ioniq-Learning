@@ -50,12 +50,26 @@
   ],
   "knowsAbout": ["Chemistry", "O Level Chemistry", "A Level Chemistry"],
   "areaServed": "Uttara, Dhaka",
-  "openingHoursSpecification": [{
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Sunday", "Tuesday", "Thursday"],
-    "opens": "16:00",
-    "closes": "17:00"
-  }]
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Saturday", "Monday", "Wednesday"],
+      "opens": "15:15",
+      "closes": "16:15"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Sunday", "Tuesday", "Thursday"],
+      "opens": "17:15",
+      "closes": "18:15"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Sunday", "Tuesday", "Thursday"],
+      "opens": "16:00",
+      "closes": "17:00"
+    }
+  ]
 }
 </script>
 <link rel="manifest" href="site.webmanifest">
@@ -98,7 +112,7 @@
   <section class="page-head">
     <div class="kicker">04 — Routine</div>
     <h1>The week at a glance.</h1>
-    <p>A Level Chemistry — A2 batch: <strong>Sunday, Tuesday and Thursday at 4:00 PM</strong>. All other batches and times are to be confirmed by the teacher.</p>
+    <p>Weekly class schedule for IGCSE (O Level), AS Level and A Level Chemistry.</p>
   </section>
 
   <section class="block" aria-label="Weekly timetable">
@@ -114,20 +128,38 @@
         <div class="h" role="columnheader">Thu</div>
         <div class="h" role="columnheader">Fri</div>
 
+        <!-- 15:15 row -->
+        <div class="t" role="rowheader">15:15</div>
+        <div class="cell" role="cell" data-day="Saturday"><span class="tt-block"><b>IGCSE (O LEVEL)</b><i>3:15 PM</i></span></div>
+        <div class="cell" role="cell"></div>
+        <div class="cell" role="cell" data-day="Monday"><span class="tt-block"><b>IGCSE (O LEVEL)</b><i>3:15 PM</i></span></div>
+        <div class="cell" role="cell"></div>
+        <div class="cell" role="cell" data-day="Wednesday"><span class="tt-block"><b>IGCSE (O LEVEL)</b><i>3:15 PM</i></span></div>
+        <div class="cell" role="cell"></div>
+        <div class="cell" role="cell"></div>
+
         <!-- 16:00 row -->
         <div class="t" role="rowheader">16:00</div>
         <div class="cell" role="cell"></div>
-        <div class="cell" role="cell" data-day="Sunday"><span class="tt-block alt"><b>A Level A2</b><i>4:00 PM</i></span></div>
+        <div class="cell" role="cell" data-day="Sunday"><span class="tt-block alt"><b>A LEVEL</b><i>4:00 PM</i></span></div>
         <div class="cell" role="cell"></div>
-        <div class="cell" role="cell" data-day="Tuesday"><span class="tt-block alt"><b>A Level A2</b><i>4:00 PM</i></span></div>
+        <div class="cell" role="cell" data-day="Tuesday"><span class="tt-block alt"><b>A LEVEL</b><i>4:00 PM</i></span></div>
         <div class="cell" role="cell"></div>
-        <div class="cell" role="cell" data-day="Thursday"><span class="tt-block alt"><b>A Level A2</b><i>4:00 PM</i></span></div>
+        <div class="cell" role="cell" data-day="Thursday"><span class="tt-block alt"><b>A LEVEL</b><i>4:00 PM</i></span></div>
+        <div class="cell" role="cell"></div>
+
+        <!-- 17:15 row -->
+        <div class="t" role="rowheader">17:15</div>
+        <div class="cell" role="cell"></div>
+        <div class="cell" role="cell" data-day="Sunday"><span class="tt-block"><b>AS LEVEL</b><i>5:15 PM</i></span></div>
+        <div class="cell" role="cell"></div>
+        <div class="cell" role="cell" data-day="Tuesday"><span class="tt-block"><b>AS LEVEL</b><i>5:15 PM</i></span></div>
+        <div class="cell" role="cell"></div>
+        <div class="cell" role="cell" data-day="Thursday"><span class="tt-block"><b>AS LEVEL</b><i>5:15 PM</i></span></div>
         <div class="cell" role="cell"></div>
 
       </div>
     </div>
-
-    <p style="margin-top:14px;font-size:.82rem">Only the A Level A2 batch is confirmed at present. Other batches (O Level, A Level AS) will be added once the teacher confirms their days and times.</p>
 
     <p style="margin-top:18px">
       <a class="btn primary" href="contact.html">Ask about a batch</a>
