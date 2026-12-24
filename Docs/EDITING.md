@@ -1,4 +1,4 @@
-# How to edit the Ioniq Learning Academy website
+# How to edit the IONIQ LEARNING CHEMISTRY ACADEMY website
 
 This guide is for the teacher. No coding knowledge is needed — just a text editor.
 

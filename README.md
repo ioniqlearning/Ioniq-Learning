@@ -1,6 +1,6 @@
-# Ioniq Learning Academy — website
+# IONIQ LEARNING CHEMISTRY ACADEMY — website
 
-Static website for **Ioniq Learning Academy** — O Level and A Level Chemistry coaching, Dhaka.
+Static website for **IONIQ LEARNING CHEMISTRY ACADEMY** — O Level and A Level Chemistry coaching, Dhaka.
 
 Built by **MDSUWasi** ([github.com/MDSUWasi](https://github.com/MDSUWasi)) as a gift to the academy. Hosted free on Cloudflare Pages, source on GitHub.
 

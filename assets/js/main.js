@@ -1,4 +1,4 @@
-/* Ioniq Learning Academy — tiny script: theme toggle, mobile menu, motion.
+/* IONIQ LEARNING CHEMISTRY ACADEMY — tiny script: theme toggle, mobile menu, motion.
    No dependencies. Safe if JS is blocked: the site still works. */
 (function () {
   'use strict';
