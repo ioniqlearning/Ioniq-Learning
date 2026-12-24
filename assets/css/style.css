@@ -49,6 +49,96 @@
   --grid-size:     46px;
 }
 
+/* Subject palettes follow the active light/dark theme. */
+body[data-subject="physics"]{
+  --bg:#dbeaf5;
+  --bg-grid:rgba(18,77,120,.13);
+  --ink:#102f45;
+  --ink-soft:#42667d;
+  --ink-faint:#5d7d91;
+  --accent:#21658f;
+  --accent-2:#21658f;
+  --rule:rgba(33,101,143,.38);
+  --rule-soft:rgba(33,101,143,.24);
+  --panel:rgba(240,248,255,.68);
+  --panel-solid:#eff6fc;
+  --btn-text:#edf7fc;
+}
+body[data-subject="mathematics"]{
+  --bg:#efe2c4;
+  --bg-grid:rgba(105,79,38,.13);
+  --ink:#392f21;
+  --ink-soft:#6d604b;
+  --ink-faint:#86765c;
+  --accent:#77541d;
+  --accent-2:#77541d;
+  --rule:rgba(119,84,29,.38);
+  --rule-soft:rgba(119,84,29,.24);
+  --panel:rgba(255,250,235,.7);
+  --panel-solid:#fbf4e3;
+  --btn-text:#fff9ed;
+}
+body[data-subject="biology"]{
+  --bg:#dfeedd;
+  --bg-grid:rgba(38,93,57,.13);
+  --ink:#173b2a;
+  --ink-soft:#496c54;
+  --ink-faint:#64816a;
+  --accent:#2f6d43;
+  --accent-2:#2f6d43;
+  --rule:rgba(47,109,67,.38);
+  --rule-soft:rgba(47,109,67,.24);
+  --panel:rgba(246,255,244,.68);
+  --panel-solid:#f0f8ee;
+  --btn-text:#f2fbf2;
+}
+
+html[data-theme="dark"] body[data-subject="physics"]{
+  --bg:#091e34;
+  --bg-grid:rgba(116,190,235,.11);
+  --ink:#e7f4fc;
+  --ink-soft:#8db6ce;
+  --ink-faint:#6693ad;
+  --accent:#91d2ff;
+  --accent-2:#91d2ff;
+  --rule:rgba(145,210,255,.38);
+  --rule-soft:rgba(145,210,255,.24);
+  --panel:rgba(7,29,49,.55);
+  --panel-solid:#112d48;
+  --btn-text:#071b29;
+  --glow:radial-gradient(1000px 560px at 82% 0%,rgba(62,151,208,.16),transparent 60%);
+}
+html[data-theme="dark"] body[data-subject="mathematics"]{
+  --bg:#292319;
+  --bg-grid:rgba(221,191,137,.11);
+  --ink:#f5eddb;
+  --ink-soft:#d0bd98;
+  --ink-faint:#a79470;
+  --accent:#efca80;
+  --accent-2:#efca80;
+  --rule:rgba(239,202,128,.38);
+  --rule-soft:rgba(239,202,128,.24);
+  --panel:rgba(41,35,25,.58);
+  --panel-solid:#393021;
+  --btn-text:#251e13;
+  --glow:radial-gradient(1000px 560px at 82% 0%,rgba(176,132,64,.14),transparent 60%);
+}
+html[data-theme="dark"] body[data-subject="biology"]{
+  --bg:#10271a;
+  --bg-grid:rgba(145,207,157,.11);
+  --ink:#e9f6ec;
+  --ink-soft:#9fc4a5;
+  --ink-faint:#73977a;
+  --accent:#9be0aa;
+  --accent-2:#9be0aa;
+  --rule:rgba(155,224,170,.38);
+  --rule-soft:rgba(155,224,170,.24);
+  --panel:rgba(12,37,23,.54);
+  --panel-solid:#183421;
+  --btn-text:#102016;
+  --glow:radial-gradient(1000px 560px at 82% 0%,rgba(61,148,82,.15),transparent 60%);
+}
+
 /* ---------- Reset ---------- */
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overscroll-behavior-y:none}
@@ -166,6 +256,21 @@ a:hover{opacity:.85}
   letter-spacing:-.01em;margin:0 0 16px;color:var(--ink);
 }
 .hero p.lede{color:var(--ink-soft);max-width:46ch;margin:0 0 26px;font-size:.95rem}
+
+.subject-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.subject-card{
+  display:flex;flex-direction:column;min-height:210px;padding:22px;
+  border:1px solid var(--rule-soft);background:var(--panel);color:var(--ink);
+  text-decoration:none;transition:transform .18s ease,border-color .18s ease,background-color .18s ease
+}
+.subject-card:hover{transform:translateY(-3px);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 5%,var(--panel-solid))}
+.subject-card .subject-code{font-family:var(--font-mono);font-size:.58rem;letter-spacing:.16em;color:var(--accent);margin-bottom:26px}
+.subject-card strong{font-family:var(--font-serif);font-size:1.35rem;font-weight:400;margin-bottom:8px}
+.subject-card>span:not(.subject-code){color:var(--ink-soft);font-size:.86rem;line-height:1.55}
+.subject-card b{font-family:var(--font-mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-top:auto;padding-top:18px}
+
+@media(max-width:900px){.subject-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.subject-grid{grid-template-columns:1fr}.subject-card{min-height:180px}}
 
 .btn{
   display:inline-block;font-family:var(--font-mono);
@@ -588,38 +693,45 @@ html.anim[data-theme="dark"] body::after{animation:glowDrift 18s ease-in-out inf
   to{transform:translate3d(-2%,1.5%,0) scale(1.05)}
 }
 
-/* --- home page flask --- */
-html.anim .sheetframe svg.fig{animation:flaskFloat 6s ease-in-out infinite alternate}
-@keyframes flaskFloat{
+/* --- home page subject illustration --- */
+html.anim .sheetframe svg.fig{animation:subjectFloat 6s ease-in-out infinite alternate}
+@keyframes subjectFloat{
   from{transform:translateY(0)}
   to{transform:translateY(-3px)}
 }
-
-/* the liquid level shimmers gently */
-html.anim .flask-liquid{animation:liquidGlow 3.2s ease-in-out infinite alternate}
-@keyframes liquidGlow{
-  from{opacity:.72}
+html.anim .chemistry-electron{
+  transform-box:view-box;
+  transform-origin:26.6% 21.8%;
+  animation:electronOrbit 6s linear infinite;
+}
+@keyframes electronOrbit{to{transform:rotate(360deg)}}
+html.anim .physics-wave{
+  stroke-dasharray:8 7;
+  animation:waveTrace 2.6s linear infinite;
+}
+@keyframes waveTrace{to{stroke-dashoffset:-30}}
+html.anim .math-graph{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:graphPulse 1.8s ease-in-out infinite alternate;
+}
+@keyframes graphPulse{
+  from{transform:translateY(0)}
+  to{transform:translateY(-3px)}
+}
+html.anim .bio-strands{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:helixSway 2.4s ease-in-out infinite alternate;
+}
+html.anim .bio-rungs{animation:rungPulse 1.8s ease-in-out infinite alternate}
+@keyframes helixSway{
+  from{transform:translateX(-2px)}
+  to{transform:translateX(2px)}
+}
+@keyframes rungPulse{
+  from{opacity:.55}
   to{opacity:1}
-}
-/* the meniscus dashes travel, like a slow current */
-html.anim .flask-liquid line{animation:meniscus 2.6s linear infinite}
-@keyframes meniscus{to{stroke-dashoffset:-18}}
-
-/* bubbles rise through the liquid and fade before the surface */
-html.anim .flask-bubbles .bub{
-  transform-box:fill-box;transform-origin:center;
-  animation:bubbleRise 3.8s ease-in-out infinite;
-}
-html.anim .bub.b1{animation-delay:0s}
-html.anim .bub.b2{animation-delay:-1.4s}
-html.anim .bub.b3{animation-delay:-2.6s}
-html.anim .bub.b4{animation-delay:-.7s}
-html.anim .bub.b5{animation-delay:-2s}
-@keyframes bubbleRise{
-  0%{transform:translateY(0);opacity:0}
-  12%{opacity:1}
-  70%{opacity:1}
-  100%{transform:translateY(-30px);opacity:0}
 }
 
 /* belt and braces for reduced motion */
@@ -627,9 +739,11 @@ html.anim .bub.b5{animation-delay:-2s}
   html.anim body::before,
   html.anim[data-theme="dark"] body::after,
   html.anim .sheetframe svg.fig,
-  html.anim .flask-liquid,
-  html.anim .flask-liquid line,
-  html.anim .flask-bubbles .bub{animation:none!important}
+  html.anim .chemistry-electron,
+  html.anim .physics-wave,
+  html.anim .math-graph,
+  html.anim .bio-strands,
+  html.anim .bio-rungs{animation:none!important}
 }
 
 /* ============================================================
@@ -637,8 +751,8 @@ html.anim .bub.b5{animation-delay:-2s}
    Phone only (≤ 640 px). Desktop layout is untouched: every
    rule below lives inside this media query.
    Works in both themes: light is the default, dark comes from
-   [data-theme="dark"]. The flask stays as .sheetframe with its
-   live animation (float, liquid shimmer, rising bubbles).
+   [data-theme="dark"]. The subject overview stays as .sheetframe
+   with a gentle float animation.
    ============================================================ */
 @media (max-width: 640px){
 
@@ -652,7 +766,7 @@ html.anim .bub.b5{animation-delay:-2s}
     overflow:hidden;
   }
 
-  /* the flask card becomes full-bleed scenery behind the type */
+  /* the subject diagram becomes full-bleed scenery behind the type */
   .hero .sheetframe{
     position:absolute;
     inset:-20px -40px;

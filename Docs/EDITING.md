@@ -10,110 +10,47 @@ This guide is for the teacher. No coding knowledge is needed — just a text edi
 |---|---|
 | Home | `index.html` |
 | About | `about.html` |
-| Courses | `courses.html` |
-| Routine | `routine.html` |
-| Results | `results.html` |
+| Old Chemistry URLs | Redirect to their subject pages; edit the files under `subjects/chemistry/` |
 | Contact | `contact.html` |
 
----
+Each subject now has its own pages. Edit only that subject's folder to update it:
 
-## 2. Replacing a placeholder
+| Subject | About | Courses | Routine | Results |
+|---|---|---|---|---|
+| Chemistry | `subjects/chemistry/about.html` | `subjects/chemistry/courses.html` | `subjects/chemistry/routine.html` | `subjects/chemistry/results.html` |
+| Physics | `subjects/physics/about.html` | `subjects/physics/courses.html` | `subjects/physics/routine.html` | `subjects/physics/results.html` |
+| Mathematics | `subjects/mathematics/about.html` | `subjects/mathematics/courses.html` | `subjects/mathematics/routine.html` | `subjects/mathematics/results.html` |
+| Biology | `subjects/biology/about.html` | `subjects/biology/courses.html` | `subjects/biology/routine.html` | `subjects/biology/results.html` |
 
-All placeholders look like this in the source:
-
-```html
-<span class="slot" title="...">what is shown now</span>
-```
-
-On the page they appear in a monospace font with a dashed underline.
-
-Steps:
-
-1. Open the file in a text editor.
-2. Press Ctrl+F (or Cmd+F) and search for the placeholder, for example `[Teacher's name]`.
-3. Replace the text between the `>` and the `<` with the real detail.
-4. Save the file.
-
-Example — before:
-
-```html
-<strong>Zayed Joy</strong>
-```
-
-after:
-
-```html
-<strong>Md. Kamrul Islam</strong>
-```
-
-You may remove the `class="slot"` and `title="..."` parts when you fill a field.
+The matching `subjects/<subject>.html` file is that subject's landing page. Schedule and results pages for Physics, Mathematics and Biology request confirmation rather than publishing unconfirmed details.
 
 ---
 
-## 3. Adding the teacher's photo (About page)
+## 2. Updating subject information
 
-The About page (`about.html`) is a notebook page with a taped photo frame on the right.
+Edit only the matching subject folder. Before publishing, confirm course names, fees, schedules and results with the academy. Keep the existing confirmation message when information is not yet verified.
 
-1. Put the photo file in `assets/img/` and name it exactly `teacher.jpg`
-   (a portrait crop, 4:5 ratio, about 800 × 1000 px, under 300 KB).
-2. Done. The page already contains this line, which hides itself until the file exists:
+## 3. Updating the teacher's photo
 
-```html
-<img src="assets/img/teacher.jpg" alt="Zayed Joy, Founder & Teacher"
-     onerror="this.style.display='none'">
-```
+The academy-wide About page (`about.html`) displays `assets/img/teacher.jpg`.
 
-3. To change the file name, edit that `src="..."` value and delete the
-   `class="slot"` span itself.
+To replace it, use a portrait image with a 4:5 crop and save it as `assets/img/teacher.jpg`. The frame uses `object-fit: cover`, so it crops without stretching. If the filename changes, update the image `src` in `about.html`.
 
-The image fills the frame with `object-fit: cover`, so any 4:5 photo will sit
-correctly without being stretched.
+## 4. Updating a routine
 
-<!-- old note about the About page -->
-### (old) Adding a photo elsewhere
-
-1. Put the image file in `assets/img/`.
-2. In any page, replace a placeholder paragraph with:
-
-```html
-<img src="assets/img/teacher.jpg" alt="Photo of the teacher" style="max-width:100%">
-```
+Open `subjects/<subject>/routine.html` for the relevant subject and edit its schedule text. Do not copy a schedule from another subject. Confirm the days and times with the academy before publishing.
 
 ---
 
-## 4. Editing the routine table
+## 5. Publishing results
 
-Open `routine.html`. Each row is one line that looks like:
-
-```html
-<tr><td>[Saturday]</td><td>[O Level — Batch A]</td><td>[16:00 – 17:30]</td><td>[Room 1]</td></tr>
-```
-
-Change the four values in order: **day**, **batch**, **time**, **room**.
-To add a row, copy a row and change the values. To remove a row, delete the whole line.
-
----
-
-## 5. Adding a result card
-
-Open `results.html`. Copy one block:
-
-```html
-<div class="result">
-  <div class="grade">[A*]</div>
-  <div class="name">[Student name]</div>
-  <div class="meta">[Year · Subject · Board]</div>
-</div>
-```
-
-Paste it where you want it and edit the three lines.
-**Only add a student's name if the student or guardian has agreed.**
+Update `subjects/<subject>/results.html` only after the outcome is verified. Get the student's or guardian's permission before publishing a name, initials or other identifying details.
 
 ---
 
 ## 6. Contact details
 
-Open `contact.html`. Replace each line in the list:
+Open `contact.html` to update academy-wide contact details:
 
 - Phone
 - WhatsApp
