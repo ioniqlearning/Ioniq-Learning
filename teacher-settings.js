@@ -10,9 +10,9 @@ window.IONIQ_TEACHER_SETTINGS = {
     }
   ],
   fees: [
-    { level: 'IGCSE / O Level', value: 'To be announced' },
-    { level: 'AS Level', value: 'To be announced' },
-    { level: 'A2 Level', value: 'To be announced' }
+    { level: 'IGCSE / O Level', value: '4,000 BDT (Chemistry)' },
+    { level: 'AS Level', value: '4,500 BDT (Chemistry)' },
+    { level: 'A2 Level', value: '5,000 BDT (Chemistry)' }
   ],
   mockRoutines: {
     chemistry: [
