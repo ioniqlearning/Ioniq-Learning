@@ -26,6 +26,7 @@ The website is static, so edits are made in the source and then deployed; there 
 | About | `Subpage/about.html` |
 | Contact | `Subpage/contact.html` |
 | Shared News | `Subpage/news.html` |
+| Magazine (coming soon; linked from Home only) | `Subpage/magazine.html` |
 | Privacy and terms | `Subpage/privacy.html`, `Subpage/terms.html` |
 | Teacher-editable announcements | `teacher-settings.js` |
 

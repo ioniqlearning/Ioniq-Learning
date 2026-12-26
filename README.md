@@ -14,6 +14,7 @@ Subpage/
   about.html        About the academy and its subjects
   contact.html      Phone, WhatsApp, Messenger, Facebook, Instagram, map
   news.html         Shared academy announcements for every subject
+  magazine.html     Shared magazine coming-soon page, linked from Home only
   subjects/
     chemistry.html    Chemistry landing page
     chemistry/        Chemistry about, courses, routine and results
@@ -40,7 +41,7 @@ robots.txt          Search-engine settings
 sitemap.xml         Page list for search engines
 ```
 
-Each subject has its own landing page and subpages under `Subpage/subjects/`. The same News page and announcement feed are shared by all subjects. For teacher-friendly announcement updates, see `Docs/EDITING.md`.
+Each subject has its own landing page and subpages under `Subpage/subjects/`. The same News page and announcement feed are shared by all subjects. The magazine coming-soon page is linked from the homepage only. For teacher-friendly announcement updates, see `Docs/EDITING.md`.
 
 There is no build step, framework or application server. Pages are static HTML with paths relative to each page, so `index.html` can be opened directly. Announcement content is stored in the source settings file `teacher-settings.js` and loaded by each page.
 
