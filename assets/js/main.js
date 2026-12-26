@@ -213,6 +213,201 @@
     renderNews(settings.announcements);
   }
 
+  function loadFees() {
+    var list = document.querySelector('[data-fees]');
+    if (!list) return;
+
+    var settings = window.IONIQ_TEACHER_SETTINGS;
+    var fees = settings && settings.fees;
+    var status = document.querySelector('[data-fees-status]');
+    if (!Array.isArray(fees) || fees.length !== 3 ||
+        fees.some(function (item) {
+          return !item || typeof item.level !== 'string' || !item.level.trim() ||
+            typeof item.value !== 'string' || !item.value.trim();
+        })) {
+      list.textContent = '';
+      if (status) status.textContent = 'Fee information is unavailable. Please contact the academy.';
+      return;
+    }
+
+    list.textContent = '';
+    fees.forEach(function (item) {
+      var card = document.createElement('article');
+      card.className = 'card';
+      var heading = document.createElement('h3');
+      heading.textContent = item.level;
+      var value = document.createElement('p');
+      value.className = 'fee-value';
+      value.textContent = item.value;
+      card.append(heading, value);
+      list.appendChild(card);
+    });
+    if (status) status.textContent = '';
+  }
+
+  function loadMockRoutine() {
+    var rows = document.querySelector('[data-mock-routine]');
+    if (!rows) return;
+
+    var settings = window.IONIQ_TEACHER_SETTINGS;
+    var subject = rows.getAttribute('data-mock-routine');
+    var routines = settings && settings.mockRoutines;
+    var routine = routines && routines[subject];
+    var status = document.querySelector('[data-mock-routine-status]');
+    if (!Array.isArray(routine) || !routine.length ||
+        routine.some(function (item) {
+          return !item || ['date', 'day', 'paper', 'time'].some(function (key) {
+            return typeof item[key] !== 'string' || !item[key].trim();
+          });
+        })) {
+      rows.textContent = '';
+      var errorRow = document.createElement('tr');
+      var errorCell = document.createElement('td');
+      errorCell.colSpan = 4;
+      errorCell.textContent = 'The mock routine is unavailable. Please contact the academy.';
+      errorRow.appendChild(errorCell);
+      rows.appendChild(errorRow);
+      if (status) status.textContent = 'Mock routine data could not be loaded.';
+      return;
+    }
+
+    rows.textContent = '';
+    routine.forEach(function (item) {
+      var row = document.createElement('tr');
+      ['date', 'day', 'paper', 'time'].forEach(function (key) {
+        var cell = document.createElement('td');
+        cell.textContent = item[key];
+        row.appendChild(cell);
+      });
+      rows.appendChild(row);
+    });
+    if (status) status.textContent = '';
+  }
+
+  function validQuiz(questions) {
+    return Array.isArray(questions) && questions.length === 10 &&
+      questions.every(function (item) {
+        return item && typeof item.question === 'string' && item.question.trim() &&
+          Array.isArray(item.options) && item.options.length === 4 &&
+          item.options.every(function (option) { return typeof option === 'string' && option.trim(); }) &&
+          ['A', 'B', 'C', 'D'].indexOf(item.answer) !== -1 &&
+          typeof item.explanation === 'string' && item.explanation.trim();
+      });
+  }
+
+  function renderQuiz(host, subject, questions) {
+    var form = document.createElement('form');
+    form.className = 'quiz-form';
+    form.noValidate = true;
+    var fieldsets = [];
+
+    questions.forEach(function (item, questionIndex) {
+      var fieldset = document.createElement('fieldset');
+      fieldset.className = 'quiz-question';
+      var legend = document.createElement('legend');
+      var number = document.createElement('span');
+      number.className = 'quiz-number';
+      number.textContent = ('0' + (questionIndex + 1)).slice(-2);
+      legend.append(number, document.createTextNode(' ' + item.question));
+      fieldset.appendChild(legend);
+
+      var options = document.createElement('div');
+      options.className = 'quiz-options';
+      item.options.forEach(function (option, optionIndex) {
+        var label = document.createElement('label');
+        label.className = 'quiz-option';
+        var input = document.createElement('input');
+        input.type = 'radio';
+        input.name = 'question-' + questionIndex;
+        input.value = String(optionIndex);
+        input.required = true;
+        input.id = 'quiz-' + subject + '-' + questionIndex + '-' + optionIndex;
+        var text = document.createElement('span');
+        text.textContent = String.fromCharCode(65 + optionIndex) + '. ' + option;
+        label.append(input, text);
+        options.appendChild(label);
+      });
+      fieldset.appendChild(options);
+
+      var feedback = document.createElement('p');
+      feedback.className = 'quiz-feedback';
+      feedback.hidden = true;
+      fieldset.appendChild(feedback);
+      form.appendChild(fieldset);
+      fieldsets.push(fieldset);
+    });
+
+    var actions = document.createElement('div');
+    actions.className = 'quiz-actions';
+    var check = document.createElement('button');
+    check.className = 'btn primary';
+    check.type = 'submit';
+    check.textContent = 'Check answers';
+    var reset = document.createElement('button');
+    reset.className = 'btn ghost';
+    reset.type = 'reset';
+    reset.textContent = 'Try again';
+    actions.append(check, reset);
+    form.appendChild(actions);
+
+    var result = document.createElement('p');
+    result.className = 'quiz-result';
+    result.setAttribute('role', 'status');
+    result.setAttribute('aria-live', 'polite');
+    form.appendChild(result);
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (!form.reportValidity()) {
+        result.textContent = 'Please answer all 10 questions before checking.';
+        return;
+      }
+
+      var score = 0;
+      fieldsets.forEach(function (fieldset, questionIndex) {
+        var item = questions[questionIndex];
+        var answerIndex = ['A', 'B', 'C', 'D'].indexOf(item.answer);
+        var selected = Number(fieldset.querySelector('input:checked').value);
+        var correct = selected === answerIndex;
+        var feedback = fieldset.querySelector('.quiz-feedback');
+        if (correct) score++;
+        fieldset.classList.toggle('is-correct', correct);
+        fieldset.classList.toggle('is-incorrect', !correct);
+        feedback.textContent = correct
+          ? 'Correct. ' + item.explanation
+          : 'Not quite. The correct answer is ' + item.options[answerIndex] + '. ' + item.explanation;
+        feedback.hidden = false;
+      });
+      result.textContent = 'Your score: ' + score + ' / ' + questions.length + '. Review the explanations below.';
+    });
+
+    form.addEventListener('reset', function () {
+      fieldsets.forEach(function (fieldset) {
+        fieldset.classList.remove('is-correct', 'is-incorrect');
+        var feedback = fieldset.querySelector('.quiz-feedback');
+        feedback.textContent = '';
+        feedback.hidden = true;
+      });
+      result.textContent = '';
+    });
+
+    host.textContent = '';
+    host.appendChild(form);
+  }
+
+  function loadQuizzes() {
+    document.querySelectorAll('[data-quiz-subject]').forEach(function (host) {
+      var subject = host.getAttribute('data-quiz-subject');
+      var settings = window.IONIQ_TEACHER_SETTINGS;
+      var questions = settings && settings.quizzes && settings.quizzes[subject];
+      if (!validQuiz(questions)) {
+        host.textContent = 'Quiz questions could not be loaded. Please contact the academy.';
+        return;
+      }
+      renderQuiz(host, subject, questions);
+    });
+  }
+
   /* The script sits at the end of <body>, so the page is parsed already. */
   initReveal();
   initScrollProgress();
@@ -220,6 +415,9 @@
   document.addEventListener('DOMContentLoaded', function () {
     syncButtons();
     loadNews();
+    loadFees();
+    loadMockRoutine();
+    loadQuizzes();
 
     document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
       b.addEventListener('click', toggleTheme);

@@ -18,26 +18,46 @@ Keep the quotes, commas and braces in place so the file remains valid JavaScript
 
 The website is static, so edits are made in the source and then deployed; there is no public editing UI, account, server or external CMS.
 
+## Update fees and mock exam routines
+
+In `teacher-settings.js`, edit the `fees` values to publish the confirmed amounts for IGCSE / O Level, AS Level and A2 Level. Until amounts are entered, the homepage displays **To be announced**. Keep the level labels unless the academy changes its course levels.
+
+Each subject has its own mock-exam page and editable list in `mockRoutines`: `chemistry`, `physics`, `mathematics` and `biology`. In the relevant list, fill in each row's `date`, `day`, `paper` and `time`. Duplicate a row if that subject has more than one paper. The subject pages are under `Subpage/subjects/<subject>/mock-routine.html`; they are linked from each subject landing page and weekly routine. Do not publish unconfirmed exam dates.
+
+## Update the quizzes
+
+The Chemistry, Physics, Mathematics and Biology landing pages each have a 10-question multiple-choice quiz. The questions and explanations are in the matching `quizzes` list in `teacher-settings.js`.
+
+Each question has:
+
+- `question`: the prompt
+- `options`: four answer choices, in A-to-D order
+- `answer`: the correct choice letter (`A`, `B`, `C` or `D`)
+- `explanation`: the explanation shown after the student checks their answers
+
+Keep exactly 10 complete questions in each subject list. The current questions are general practice, not tied to a specific exam board; have a teacher review the answers before changing or publishing them. Quiz answers are checked in the visitor's browser and are not sent to the academy.
+
 ## Page locations
 
 | Page | File |
 |---|---|
-| Home | `index.html` |
+| Home (fees and FAQ) | `index.html` |
 | About | `Subpage/about.html` |
 | Contact | `Subpage/contact.html` |
 | Shared News | `Subpage/news.html` |
 | Magazine (coming soon; linked from Home only) | `Subpage/magazine.html` |
 | Privacy and terms | `Subpage/privacy.html`, `Subpage/terms.html` |
 | Teacher-editable announcements | `teacher-settings.js` |
+| Subject quizzes | Landing pages under `Subpage/subjects/` |
 
 Each subject has its own pages under `Subpage/subjects/<subject>/`:
 
-| Subject | Landing page | About | Courses | Routine | Results |
-|---|---|---|---|---|---|
-| Chemistry | `Subpage/subjects/chemistry.html` | `Subpage/subjects/chemistry/about.html` | `Subpage/subjects/chemistry/courses.html` | `Subpage/subjects/chemistry/routine.html` | `Subpage/subjects/chemistry/results.html` |
-| Physics | `Subpage/subjects/physics.html` | `Subpage/subjects/physics/about.html` | `Subpage/subjects/physics/courses.html` | `Subpage/subjects/physics/routine.html` | `Subpage/subjects/physics/results.html` |
-| Mathematics | `Subpage/subjects/mathematics.html` | `Subpage/subjects/mathematics/about.html` | `Subpage/subjects/mathematics/courses.html` | `Subpage/subjects/mathematics/routine.html` | `Subpage/subjects/mathematics/results.html` |
-| Biology | `Subpage/subjects/biology.html` | `Subpage/subjects/biology/about.html` | `Subpage/subjects/biology/courses.html` | `Subpage/subjects/biology/routine.html` | `Subpage/subjects/biology/results.html` |
+| Subject | Landing page | About | Courses | Routine | Mock exam routine | Results |
+|---|---|---|---|---|---|---|
+| Chemistry | `Subpage/subjects/chemistry.html` | `Subpage/subjects/chemistry/about.html` | `Subpage/subjects/chemistry/courses.html` | `Subpage/subjects/chemistry/routine.html` | `Subpage/subjects/chemistry/mock-routine.html` | `Subpage/subjects/chemistry/results.html` |
+| Physics | `Subpage/subjects/physics.html` | `Subpage/subjects/physics/about.html` | `Subpage/subjects/physics/courses.html` | `Subpage/subjects/physics/routine.html` | `Subpage/subjects/physics/mock-routine.html` | `Subpage/subjects/physics/results.html` |
+| Mathematics | `Subpage/subjects/mathematics.html` | `Subpage/subjects/mathematics/about.html` | `Subpage/subjects/mathematics/courses.html` | `Subpage/subjects/mathematics/routine.html` | `Subpage/subjects/mathematics/mock-routine.html` | `Subpage/subjects/mathematics/results.html` |
+| Biology | `Subpage/subjects/biology.html` | `Subpage/subjects/biology/about.html` | `Subpage/subjects/biology/courses.html` | `Subpage/subjects/biology/routine.html` | `Subpage/subjects/biology/mock-routine.html` | `Subpage/subjects/biology/results.html` |
 
 Confirm course, batch, schedule and result details with the academy before publishing them. Publish student names or identifying details only with permission.
 

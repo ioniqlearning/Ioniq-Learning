@@ -9,7 +9,7 @@ Built by **MDSUWasi** ([github.com/MDSUWasi](https://github.com/MDSUWasi)) as a 
 ## What is in this repository
 
 ```
-index.html          Home — subject directory
+index.html          Home — subjects, fees and FAQ
 Subpage/
   about.html        About the academy and its subjects
   contact.html      Phone, WhatsApp, Messenger, Facebook, Instagram, map
@@ -17,20 +17,20 @@ Subpage/
   magazine.html     Shared magazine coming-soon page, linked from Home only
   subjects/
     chemistry.html    Chemistry landing page
-    chemistry/        Chemistry about, courses, routine and results
+    chemistry/        Chemistry about, courses, class/mock routines and results
     physics.html      Physics landing page
-    physics/          Physics about, courses, routine and results
+    physics/          Physics about, courses, class/mock routines and results
     mathematics.html  Mathematics landing page
-    mathematics/      Mathematics about, courses, routine and results
+    mathematics/      Mathematics about, courses, class/mock routines and results
     biology.html      Biology landing page
-    biology/          Biology about, courses, routine and results
+    biology/          Biology about, courses, class/mock routines and results
 _redirects          Redirects old page URLs to their new Subpage/ routes
 404.html            Cloudflare Pages not-found page (kept at site root)
 Subpage/privacy.html Privacy policy
 Subpage/terms.html   Terms of use
 assets/css/style.css   One stylesheet for every page (two themes inside)
-assets/js/main.js      Theme toggle, mobile menu, news, footer year
-teacher-settings.js  Teacher-editable announcement data
+assets/js/main.js      Theme toggle, mobile menu, news, quizzes and page interactions
+teacher-settings.js  Teacher-editable announcements, fees, subject routines and quiz data
 assets/img/logo.svg    The mark used on the site
 assets/img/favicon.svg Browser tab icon
 preview.png            Social sharing preview image (Open Graph and Twitter)
@@ -41,9 +41,9 @@ robots.txt          Search-engine settings
 sitemap.xml         Page list for search engines
 ```
 
-Each subject has its own landing page and subpages under `Subpage/subjects/`. The same News page and announcement feed are shared by all subjects. The magazine coming-soon page is linked from the homepage only. For teacher-friendly announcement updates, see `Docs/EDITING.md`.
+Each subject has its own landing page, including a 10-question practice quiz, and subpages under `Subpage/subjects/`. Each subject also has a dedicated mock-exam routine page. The same News page and announcement feed are shared by all subjects. The homepage includes fee placeholders and an FAQ after the magazine section. For teacher-friendly content updates, see `Docs/EDITING.md`.
 
-There is no build step, framework or application server. Pages are static HTML with paths relative to each page, so `index.html` can be opened directly. Announcement content is stored in the source settings file `teacher-settings.js` and loaded by each page.
+There is no build step, framework or application server. Pages are static HTML with paths relative to each page, so `index.html` can be opened directly. Announcements, fee values, per-subject mock routines and quiz questions are stored in the source settings file `teacher-settings.js`.
 
 ---
 
