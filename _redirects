@@ -1,3 +1,8 @@
-/courses.html /subjects/chemistry/courses.html 301
-/routine.html /subjects/chemistry/routine.html 301
-/results.html /subjects/chemistry/results.html 301
+/about.html /Subpage/about.html 301
+/contact.html /Subpage/contact.html 301
+/privacy.html /Subpage/privacy.html 301
+/terms.html /Subpage/terms.html 301
+/courses.html /Subpage/subjects/chemistry/courses.html 301
+/routine.html /Subpage/subjects/chemistry/routine.html 301
+/results.html /Subpage/subjects/chemistry/results.html 301
+/subjects/* /Subpage/subjects/:splat 301

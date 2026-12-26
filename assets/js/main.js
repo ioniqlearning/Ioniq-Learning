@@ -48,10 +48,19 @@
     if (!nav || !btn) return;
 
     nav.classList.toggle('open', open);
+    document.body.classList.toggle('menu-open', open);
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     btn.setAttribute('title', open ? 'Close menu' : 'Open menu');
     btn.textContent = open ? '\u00d7' : '\u2630';
+    if (open) {
+      var firstLink = nav.querySelector('a');
+      if (firstLink) {
+        window.setTimeout(function () {
+          if (nav.classList.contains('open')) firstLink.focus();
+        }, 0);
+      }
+    }
   }
 
   function toggleMenu() {
@@ -147,12 +156,70 @@
     update();
   }
 
+  function renderNews(announcements) {
+    var lists = document.querySelectorAll('[data-news-list]');
+    var visible = announcements.filter(function (item) { return item.active !== false; });
+    var newestFirst = visible.slice().reverse();
+
+    lists.forEach(function (list) {
+      list.textContent = '';
+      if (!visible.length) {
+        var empty = document.createElement('p');
+        empty.className = 'news-empty';
+        empty.textContent = 'There are no upcoming announcements right now.';
+        list.appendChild(empty);
+        return;
+      }
+
+      (list.hasAttribute('data-news-home') ? newestFirst.slice(0, 1) : newestFirst).forEach(function (item) {
+        var article = document.createElement('article');
+        article.className = 'news-item';
+        var meta = document.createElement('div');
+        meta.className = 'news-meta';
+        var category = document.createElement('span');
+        category.textContent = item.category || 'Academy update';
+        meta.appendChild(category);
+        if (item.date) {
+          var date = document.createElement('span');
+          date.textContent = item.date;
+          meta.appendChild(date);
+        }
+        var title = document.createElement('h3');
+        title.textContent = item.title;
+        var message = document.createElement('p');
+        message.textContent = item.message;
+        article.append(meta, title, message);
+        list.appendChild(article);
+      });
+    });
+  }
+
+  function loadNews() {
+    if (!document.querySelector('[data-news-list]')) return;
+    var settings = window.IONIQ_TEACHER_SETTINGS;
+    if (!settings || !Array.isArray(settings.announcements) ||
+        settings.announcements.some(function (item) {
+          return !item || typeof item.title !== 'string' || !item.title.trim() ||
+            typeof item.message !== 'string' || !item.message.trim() ||
+            typeof item.category !== 'string' || !item.category.trim() ||
+            (item.date !== undefined && typeof item.date !== 'string') ||
+            (item.active !== undefined && typeof item.active !== 'boolean');
+        })) {
+      document.querySelectorAll('[data-news-list]').forEach(function (list) {
+        list.textContent = 'The latest announcements could not be loaded. Please contact the academy for updates.';
+      });
+      return;
+    }
+    renderNews(settings.announcements);
+  }
+
   /* The script sits at the end of <body>, so the page is parsed already. */
   initReveal();
   initScrollProgress();
 
   document.addEventListener('DOMContentLoaded', function () {
     syncButtons();
+    loadNews();
 
     document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
       b.addEventListener('click', toggleTheme);

@@ -10,23 +10,26 @@ Built by **MDSUWasi** ([github.com/MDSUWasi](https://github.com/MDSUWasi)) as a 
 
 ```
 index.html          Home — subject directory
-about.html          About the academy and its subjects
-subjects/
-  chemistry.html    Chemistry landing page
-  chemistry/        Chemistry about, courses, routine and results
-  physics.html      Physics landing page
-  physics/          Physics about, courses, routine and results
-  mathematics.html  Mathematics landing page
-  mathematics/      Mathematics about, courses, routine and results
-  biology.html      Biology landing page
-  biology/          Biology about, courses, routine and results
-_redirects          Redirects old Chemistry routes to their subject pages
-contact.html        Phone, WhatsApp, Messenger, Facebook, Instagram, map
-404.html            Not-found page
-privacy.html        Privacy policy
-terms.html          Terms of use
+Subpage/
+  about.html        About the academy and its subjects
+  contact.html      Phone, WhatsApp, Messenger, Facebook, Instagram, map
+  news.html         Shared academy announcements for every subject
+  subjects/
+    chemistry.html    Chemistry landing page
+    chemistry/        Chemistry about, courses, routine and results
+    physics.html      Physics landing page
+    physics/          Physics about, courses, routine and results
+    mathematics.html  Mathematics landing page
+    mathematics/      Mathematics about, courses, routine and results
+    biology.html      Biology landing page
+    biology/          Biology about, courses, routine and results
+_redirects          Redirects old page URLs to their new Subpage/ routes
+404.html            Cloudflare Pages not-found page (kept at site root)
+Subpage/privacy.html Privacy policy
+Subpage/terms.html   Terms of use
 assets/css/style.css   One stylesheet for every page (two themes inside)
-assets/js/main.js      Theme toggle, mobile menu, footer year — no dependencies
+assets/js/main.js      Theme toggle, mobile menu, news, footer year
+teacher-settings.js  Teacher-editable announcement data
 assets/img/logo.svg    The mark used on the site
 assets/img/favicon.svg Browser tab icon
 preview.png            Social sharing preview image (Open Graph and Twitter)
@@ -37,15 +40,15 @@ robots.txt          Search-engine settings
 sitemap.xml         Page list for search engines
 ```
 
-Each subject has its own landing page and subpages. To update a subject independently, edit the files in its matching `subjects/<subject>/` folder; subject schedules and results should only be published after they are confirmed. Academy-wide information belongs on `about.html` or `contact.html`.
+Each subject has its own landing page and subpages under `Subpage/subjects/`. The same News page and announcement feed are shared by all subjects. For teacher-friendly announcement updates, see `Docs/EDITING.md`.
 
-There is no build step, no framework and no server. Every page is plain HTML.
+There is no build step, framework or application server. Pages are static HTML with paths relative to each page, so `index.html` can be opened directly. Announcement content is stored in the source settings file `teacher-settings.js` and loaded by each page.
 
 ---
 
 ## How to edit
 
-Edit a subject's files in `subjects/<subject>/` and academy-wide information in `about.html` or `contact.html`. The old root Chemistry course, routine and results files are legacy routes; update the corresponding subject page instead. See [`Docs/EDITING.md`](Docs/EDITING.md) for details.
+Edit a subject's files in `Subpage/subjects/<subject>/` and academy-wide information in `Subpage/about.html` or `Subpage/contact.html`. Old URLs redirect to the new `Subpage/` paths. See [`Docs/EDITING.md`](Docs/EDITING.md) for details.
 
 Do **not** change anything inside `<svg>...</svg>` unless you are confident — those are the technical drawings.
 
@@ -81,7 +84,7 @@ To change colours, edit the tokens at the top of `assets/css/style.css`:
 
 No custom domain is required. If a domain is added later, it is the academy's decision and cost.
 
-The subject pages have individual titles, descriptions and canonical URLs. The old root Chemistry course, routine and results URLs redirect to their subject-specific pages. Replace `preview.png` to change the shared image shown when sharing a site link. `robots.txt` and `sitemap.xml` are served from the site root.
+The subject pages have individual titles, descriptions and canonical URLs. Legacy URLs redirect to their new pages. Replace `preview.png` to change the shared image shown when sharing a site link. `robots.txt` and `sitemap.xml` are served from the site root.
 
 ---
 

@@ -26,7 +26,7 @@
 <meta name="twitter:image" content="https://ioniq-learning.pages.dev/preview.png?v=4">
 <meta name="twitter:image:alt" content="Ioniq Learning Academy preview featuring Chemistry, Physics, Mathematics and Biology">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -75,9 +75,10 @@
     </a>
     <nav class="nav" id="primary-nav" aria-label="Main">
       <a href="#subjects">Subjects</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a class="cta" href="contact.html">Messenger</a>
+      <a href="Subpage/about.html">About</a>
+      <a href="Subpage/contact.html">Contact</a>
+      <a class="cta" href="Subpage/contact.html">Messenger</a>
+      <a href="Subpage/news.html">News</a>
     </nav>
     <span style="display:flex;gap:8px">
       <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch theme" title="Theme">&#9788;</button>
@@ -97,7 +98,7 @@
         <p class="lede">Explore Ioniq Learning by subject: Chemistry, Physics, Mathematics or Biology. Each subject has its own page for courses and batch information.</p>
         <div class="btnrow">
           <a class="btn primary" href="#subjects">Choose a subject</a>
-          <a class="btn ghost" href="contact.html">WhatsApp</a>
+          <a class="btn ghost" href="https://wa.me/8801517117627?text=Hello%20Ioniq%20Learning%2C%20I%27d%20like%20to%20ask%20about%20admissions." rel="noopener">WhatsApp</a>
         </div>
       </div>
       <div class="sheetframe">
@@ -153,30 +154,48 @@
     </div>
   </section>
 
+  <section class="wrap block" aria-labelledby="news-home-title">
+    <div class="news-home">
+      <div class="news-home-heading">
+        <div class="kicker">Academy news</div>
+        <h2 id="news-home-title">Upcoming events &amp; updates</h2>
+        <p>One shared notice board for all subjects.</p>
+      </div>
+      <div class="news-list" data-news-list data-news-home aria-live="polite">
+        <article class="news-item">
+          <div class="news-meta"><span>Admissions</span></div>
+          <h3>Admissions open</h3>
+          <p>Contact the academy to ask about current batches.</p>
+        </article>
+      </div>
+      <a class="news-more" href="Subpage/news.html">All news &amp; events <span aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
   <!-- ───────────── SUBJECT DIRECTORY ───────────── -->
   <section class="wrap block" id="subjects" aria-labelledby="subjects-h">
     <div class="kicker">Subject pages</div>
     <h2 id="subjects-h">Where do you want to study?</h2>
     <div class="subject-grid">
-      <a class="subject-card" href="subjects/chemistry.html" aria-label="Open Chemistry page">
+      <a class="subject-card" href="Subpage/subjects/chemistry.html" aria-label="Open Chemistry page">
         <span class="subject-code">SUBJECT 01</span>
         <strong>Chemistry</strong>
         <span>Explore chemistry courses, routine and batch details.</span>
         <b>Open page →</b>
       </a>
-      <a class="subject-card" href="subjects/physics.html" aria-label="Open Physics page">
+      <a class="subject-card" href="Subpage/subjects/physics.html" aria-label="Open Physics page">
         <span class="subject-code">SUBJECT 02</span>
         <strong>Physics</strong>
         <span>Explore physics courses, routine and batch details.</span>
         <b>Open page →</b>
       </a>
-      <a class="subject-card" href="subjects/mathematics.html" aria-label="Open Mathematics page">
+      <a class="subject-card" href="Subpage/subjects/mathematics.html" aria-label="Open Mathematics page">
         <span class="subject-code">SUBJECT 03</span>
         <strong>Mathematics</strong>
         <span>Explore mathematics courses, routine and batch details.</span>
         <b>Open page →</b>
       </a>
-      <a class="subject-card" href="subjects/biology.html" aria-label="Open Biology page">
+      <a class="subject-card" href="Subpage/subjects/biology.html" aria-label="Open Biology page">
         <span class="subject-code">SUBJECT 04</span>
         <strong>Biology</strong>
         <span>Explore biology courses, routine and batch details.</span>
@@ -213,7 +232,7 @@
     <div class="kicker">About Ioniq Learning</div>
     <h2 id="fb-h">Founded by Zayed Joy.</h2>
     <p>Ioniq Learning Academy is based in Uttara, Dhaka, and provides subject-based learning in Chemistry, Physics, Mathematics and Biology.</p>
-    <p style="margin-top:14px"><a class="btn primary" href="about.html">Read about the academy</a></p>
+    <p style="margin-top:14px"><a class="btn primary" href="Subpage/about.html">Read about the academy</a></p>
   </section>
 
   <!-- ───────────── THE METHOD ───────────── -->
@@ -229,7 +248,7 @@
     <h2 id="ct-h">Ready to join a batch?</h2>
     <p>Phone, WhatsApp, email, or a message on Facebook — all on the contact page.</p>
     <p style="margin-top:18px">
-      <a class="btn primary" href="contact.html">Contact details</a>
+      <a class="btn primary" href="Subpage/contact.html">Contact details</a>
       <a class="btn ghost" href="#subjects">Explore subjects</a>
     </p>
   </section>
@@ -241,14 +260,15 @@
     <p>&copy; <span data-year>2026</span> Ioniq Learning Academy · Designed &amp; developed by <a href="https://github.com/MDSUWasi" rel="noopener">MDSUWasi</a></p>
     <div class="foot-links">
       <a href="#subjects">Subjects</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
+      <a href="Subpage/about.html">About</a>
+      <a href="Subpage/contact.html">Contact</a>
+      <a href="Subpage/privacy.html">Privacy</a>
+      <a href="Subpage/terms.html">Terms</a>
     </div>
   </div>
 </footer>
 
-<script src="assets/js/main.js"></script>
+<script src="teacher-settings.js?v=1"></script>
+<script src="assets/js/main.js?v=9"></script>
 </body>
 </html>
