@@ -37,6 +37,21 @@ Each question has:
 
 Keep exactly 10 complete questions in each subject list. The current questions are general practice, not tied to a specific exam board; have a teacher review the answers before changing or publishing them. Quiz answers are checked in the visitor's browser and are not sent to the academy.
 
+## Update the videos
+
+The Chemistry video library lives on `Subpage/subjects/chemistry/videos.html`. The list of videos is the `videos` block in `teacher-settings.js`.
+
+Each video has:
+
+- `title`: the lesson name shown under the poster
+- `duration`: the running time, such as `3:20`
+- `src`: path to the `.mp4` file in `assets/videos/`
+- `poster`: path to a still image in `assets/img/videos/`
+
+The first video in the list is shown as the large featured tile. To add a video, put the file in `assets/videos/`, a poster still in `assets/img/videos/`, copy an existing entry and edit it. Keep file names lowercase with hyphens, not spaces. Video files must stay under 25 MB each (the Cloudflare Pages limit) and the browser can only play them if they are `.mp4` (H.264). A poster image is optional; without one the card shows a hatched placeholder.
+
+The videos are served from the academy's own site; nothing is loaded from YouTube or social media.
+
 ## Page locations
 
 | Page | File |
@@ -58,6 +73,8 @@ Each subject has its own pages under `Subpage/subjects/<subject>/`:
 | Physics | `Subpage/subjects/physics.html` | `Subpage/subjects/physics/about.html` | `Subpage/subjects/physics/courses.html` | `Subpage/subjects/physics/routine.html` | `Subpage/subjects/physics/mock-routine.html` | `Subpage/subjects/physics/results.html` |
 | Mathematics | `Subpage/subjects/mathematics.html` | `Subpage/subjects/mathematics/about.html` | `Subpage/subjects/mathematics/courses.html` | `Subpage/subjects/mathematics/routine.html` | `Subpage/subjects/mathematics/mock-routine.html` | `Subpage/subjects/mathematics/results.html` |
 | Biology | `Subpage/subjects/biology.html` | `Subpage/subjects/biology/about.html` | `Subpage/subjects/biology/courses.html` | `Subpage/subjects/biology/routine.html` | `Subpage/subjects/biology/mock-routine.html` | `Subpage/subjects/biology/results.html` |
+
+Chemistry also has a video library page: `Subpage/subjects/chemistry/videos.html` (list edited in `teacher-settings.js`, see "Update the videos" above).
 
 Confirm course, batch, schedule and result details with the academy before publishing them. Publish student names or identifying details only with permission.
 

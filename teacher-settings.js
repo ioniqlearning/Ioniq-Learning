@@ -28,6 +28,40 @@ window.IONIQ_TEACHER_SETTINGS = {
       { date: 'To be announced', day: 'To be announced', paper: 'To be announced', time: 'To be announced' }
     ]
   },
+  videos: {
+    chemistry: [
+      {
+        title: 'Exothermic vs Endothermic Reactions',
+        duration: '2:33',
+        src: '../../../assets/videos/exothermic-endothermic.mp4',
+        poster: '../../../assets/img/videos/exothermic-endothermic.jpg'
+      },
+      {
+        title: 'Mass Spectrometry',
+        duration: '2:18',
+        src: '../../../assets/videos/mass-spectrometry.mp4',
+        poster: '../../../assets/img/videos/mass-spectrometry.jpg'
+      },
+      {
+        title: 'Maxwell-Boltzmann Distribution Curve',
+        duration: '3:00',
+        src: '../../../assets/videos/maxwell-boltzmann.mp4',
+        poster: '../../../assets/img/videos/maxwell-boltzmann.jpg'
+      },
+      {
+        title: 'Sn1 and Sn2',
+        duration: '3:20',
+        src: '../../../assets/videos/sn1-and-sn2.mp4',
+        poster: '../../../assets/img/videos/sn1-and-sn2.jpg'
+      },
+      {
+        title: '7 Essential Organic Reactions',
+        duration: '1:46',
+        src: '../../../assets/videos/7-organic-reactions.mp4',
+        poster: '../../../assets/img/videos/7-organic-reactions.jpg'
+      }
+    ]
+  },
   quizzes: {
     chemistry: [
       {

@@ -408,6 +408,196 @@
     });
   }
 
+  function validVideos(list) {
+    return Array.isArray(list) && list.length > 0 &&
+      list.every(function (item) {
+        return item && typeof item === 'object' &&
+          typeof item.title === 'string' && item.title.trim() &&
+          typeof item.src === 'string' && item.src.trim();
+      });
+  }
+
+  function closeVideoModal(dialog) {
+    if (!dialog) return;
+    if (typeof dialog.close === 'function') dialog.close();
+    else dialog.removeAttribute('open');
+  }
+
+  function toggleFullscreen(element) {
+    var doc = document;
+    var active = doc.fullscreenElement || doc.webkitFullscreenElement;
+    try {
+      if (active) {
+        (doc.exitFullscreen || doc.webkitExitFullscreen).call(doc);
+      } else {
+        var request = element.requestFullscreen || element.webkitRequestFullscreen;
+        if (request) {
+          var res = request.call(element);
+          if (res && typeof res.catch === 'function') res.catch(function () {});
+        }
+      }
+    } catch (e) {}
+  }
+
+  function openVideo(item) {
+    var dialog = document.querySelector('[data-video-modal]');
+    if (!dialog) return;
+
+    var stage = dialog.querySelector('[data-video-stage]');
+    var titleEl = dialog.querySelector('[data-video-title]');
+    var metaEl = dialog.querySelector('[data-video-meta]');
+    var fsBtn = dialog.querySelector('[data-video-fullscreen]');
+
+    stage.textContent = '';
+    var video = document.createElement('video');
+    video.className = 'video-modal-el';
+    video.controls = true;
+    video.preload = 'auto';
+    video.playsInline = true;
+    video.src = item.src;
+    video.setAttribute('aria-label', item.title);
+    stage.appendChild(video);
+
+    titleEl.textContent = item.title;
+    metaEl.textContent = 'Chemistry' + (typeof item.duration === 'string' && item.duration.trim() ? ' · ' + item.duration : '');
+
+    function onClose() {
+      try { video.pause(); } catch (e) {}
+      video.removeAttribute('src');
+      try { video.load(); } catch (e) {}
+      stage.textContent = '';
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(function () {});
+      }
+    }
+    dialog.addEventListener('close', onClose, { once: true });
+
+    if (typeof dialog.showModal === 'function') {
+      try { dialog.showModal(); } catch (e) { dialog.setAttribute('open', ''); }
+    } else {
+      dialog.setAttribute('open', '');
+    }
+
+    var p = video.play();
+    if (p && typeof p.catch === 'function') p.catch(function () {});
+
+    if (fsBtn) fsBtn.focus();
+  }
+
+  /* Wire the modal once: backdrop click, close button, fullscreen button. */
+  function initVideoModal() {
+    var dialog = document.querySelector('[data-video-modal]');
+    if (!dialog) return;
+
+    dialog.addEventListener('click', function (event) {
+      if (event.target === dialog) closeVideoModal(dialog);
+    });
+    dialog.addEventListener('cancel', function (event) {
+      event.preventDefault();
+      closeVideoModal(dialog);
+    });
+
+    var closeBtn = dialog.querySelector('[data-video-close]');
+    if (closeBtn) closeBtn.addEventListener('click', function () { closeVideoModal(dialog); });
+
+    var fsBtn = dialog.querySelector('[data-video-fullscreen]');
+    if (fsBtn) {
+      fsBtn.addEventListener('click', function () {
+        var stage = dialog.querySelector('[data-video-stage]');
+        if (stage) toggleFullscreen(stage);
+      });
+    }
+
+    function syncLabel() {
+      if (!fsBtn) return;
+      var active = !!(document.fullscreenElement || document.webkitFullscreenElement);
+      fsBtn.textContent = active ? 'Exit full screen' : 'Full screen';
+    }
+    document.addEventListener('fullscreenchange', syncLabel);
+    document.addEventListener('webkitfullscreenchange', syncLabel);
+    syncLabel();
+  }
+
+  function renderVideos(host, videos) {
+    host.textContent = '';
+
+    videos.forEach(function (item, index) {
+      var card = document.createElement('article');
+      card.className = 'video-card' + (index === 0 ? ' video-card--featured' : '');
+
+      var frame = document.createElement('div');
+      frame.className = 'video-frame';
+
+      var num = document.createElement('span');
+      num.className = 'video-num';
+      num.textContent = ('0' + (index + 1)).slice(-2);
+
+      var fallback = document.createElement('span');
+      fallback.className = 'video-fallback';
+      fallback.textContent = 'CHEMISTRY · VIDEO';
+
+      if (typeof item.poster === 'string' && item.poster.trim()) {
+        var img = document.createElement('img');
+        img.alt = '';
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.src = item.poster;
+        img.addEventListener('error', function () { frame.classList.add('no-poster'); });
+        frame.appendChild(img);
+      } else {
+        frame.classList.add('no-poster');
+      }
+
+      var dur = document.createElement('span');
+      dur.className = 'video-dur';
+      dur.textContent = typeof item.duration === 'string' && item.duration.trim() ? item.duration : 'VIDEO';
+
+      var play = document.createElement('span');
+      play.className = 'video-play';
+      play.setAttribute('aria-hidden', 'true');
+      play.textContent = '\u25B6';
+
+      frame.append(num, fallback, dur, play);
+
+      var body = document.createElement('span');
+      body.className = 'video-body';
+      var title = document.createElement('strong');
+      title.textContent = item.title;
+      var meta = document.createElement('em');
+      meta.textContent = 'Chemistry' + (typeof item.duration === 'string' && item.duration.trim() ? ' · ' + item.duration : '');
+      body.append(title, meta);
+
+      card.append(frame, body);
+
+      function play_() {
+        openVideo(item);
+      }
+
+      card.addEventListener('click', function () { play_(); });
+      card.addEventListener('keydown', function (event) {
+        if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); play_(); }
+      });
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', item.title + ' — play video');
+
+      host.appendChild(card);
+    });
+  }
+
+  function loadVideos() {
+    var host = document.querySelector('[data-videos]');
+    if (!host) return;
+    var subject = host.getAttribute('data-videos');
+    var settings = window.IONIQ_TEACHER_SETTINGS;
+    var videos = settings && settings.videos && settings.videos[subject];
+    if (!validVideos(videos)) {
+      host.textContent = 'Videos are unavailable. Please contact the academy.';
+      return;
+    }
+    renderVideos(host, videos);
+  }
+
   /* The script sits at the end of <body>, so the page is parsed already. */
   initReveal();
   initScrollProgress();
@@ -418,6 +608,8 @@
     loadFees();
     loadMockRoutine();
     loadQuizzes();
+    loadVideos();
+    initVideoModal();
 
     document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
       b.addEventListener('click', toggleTheme);
